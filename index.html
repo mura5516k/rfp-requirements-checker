@@ -1,0 +1,127 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RFP要件チェッカー | 転職ポートフォリオ</title>
+  <meta name="description" content="自治体・公共系案件向けのRFP要件チェックをブラウザだけで実行。要件漏れの可視化と確認質問テンプレ生成を支援する静的Webアプリ。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__inner">
+      <p class="badge">Portfolio Project / Static MVP</p>
+      <h1>要件文を貼るだけで、<br>提案漏れを3分で可視化</h1>
+      <p class="lead">自治体・公共系RFP向け要件チェッカー。機密文書を外部送信せず、ブラウザ内でチェックと質問テンプレ生成まで完結します。</p>
+      <div class="hero__cta">
+        <a href="#demo" class="button button--primary">無料で試す</a>
+        <a href="#pricing" class="button button--ghost">料金を見る</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" id="problem">
+      <h2>よくある課題</h2>
+      <div class="cards cards--3">
+        <article class="card">
+          <h3>読み漏れで後工程が炎上</h3>
+          <p>非機能要件や運用条件の見落としが、工数超過と手戻りにつながる。</p>
+        </article>
+        <article class="card">
+          <h3>担当者依存の属人化</h3>
+          <p>経験者がいないとヒアリングの質が下がり、提案精度が不安定になる。</p>
+        </article>
+        <article class="card">
+          <h3>機密文書を外に出せない</h3>
+          <p>SaaSに貼れないため、現場では手作業確認に戻ってしまう。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="demo">
+      <div class="container">
+        <h2>3ステップで確認</h2>
+        <ol class="steps">
+          <li>RFP要件文を貼り付ける</li>
+          <li>不足観点と曖昧表現を抽出</li>
+          <li>顧客確認質問テンプレを生成</li>
+        </ol>
+
+        <div class="demo-grid">
+          <div>
+            <label for="requirements">要件文（サンプル可）</label>
+            <textarea id="requirements" rows="12" placeholder="例: 個人情報を扱うため、アクセス権限を設定すること。24時間365日の運用監視が望ましい。障害時は速やかに復旧すること。"></textarea>
+            <div class="demo-actions">
+              <button id="sampleBtn" class="button button--ghost" type="button">サンプル入力</button>
+              <button id="analyzeBtn" class="button button--primary" type="button">チェック実行</button>
+            </div>
+          </div>
+
+          <div>
+            <h3>検出結果</h3>
+            <ul id="riskList" class="result-list"></ul>
+            <h3>確認質問テンプレ</h3>
+            <textarea id="questionTemplate" rows="8" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="differentiation">
+      <h2>差別化ポイント</h2>
+      <div class="cards cards--3">
+        <article class="card">
+          <h3>公共系案件に特化</h3>
+          <p>個人情報・監査・運用保守の観点を標準搭載。</p>
+        </article>
+        <article class="card">
+          <h3>完全ローカル処理</h3>
+          <p>入力テキストはブラウザ内のみで処理。サーバ送信なし。</p>
+        </article>
+        <article class="card">
+          <h3>実務テンプレ同梱</h3>
+          <p>ヒアリング質問を即出力し、提案書作成の初速を上げる。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <h2>料金プラン（将来想定）</h2>
+        <div class="cards cards--2">
+          <article class="card">
+            <h3>無料</h3>
+            <p class="price">¥0</p>
+            <ul class="plain-list">
+              <li>基本チェック</li>
+              <li>質問テンプレ3件まで</li>
+            </ul>
+          </article>
+          <article class="card card--accent">
+            <h3>スタンダード</h3>
+            <p class="price">¥980 / 月</p>
+            <ul class="plain-list">
+              <li>業種別テンプレ拡張</li>
+              <li>出力フォーマット追加</li>
+              <li>観点ライブラリ毎月更新</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>開発者ポートフォリオ: Java経験を活かした要件定義・品質観点の可視化デモ</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
